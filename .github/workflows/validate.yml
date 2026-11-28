@@ -1,0 +1,22 @@
+# Runs on GitHub's runners with the official python:3.12-slim image from Docker Hub.
+name: validate
+on: [push, workflow_dispatch]
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "harbor==0.25.*" "pytest==8.4.2"
+      - run: python -m pytest -q tests
+      - name: Harbor nop/oracle matrix on shipped samples
+        run: python -m factory validate sample_tasks --out out/validate
+      - name: Regenerate from a fresh clone
+        run: |
+          git clone -q https://github.com/pallets/click click
+          python -m factory run --repo click --commit 8.5.1 --out out/regen --repairs 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: validation-logs, path: out}

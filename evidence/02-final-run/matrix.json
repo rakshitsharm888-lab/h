@@ -1,0 +1,152 @@
+{
+  "command-aliases": [
+    {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 21.4,
+      "grade": {
+        "feature_passed": 0,
+        "feature_total": 19,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    },
+    {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 20.9,
+      "grade": {
+        "feature_passed": 19,
+        "feature_total": 19,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    }
+  ],
+  "default-from": [
+    {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 21.4,
+      "grade": {
+        "feature_passed": 0,
+        "feature_total": 24,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    },
+    {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 21.0,
+      "grade": {
+        "feature_passed": 24,
+        "feature_total": 24,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    }
+  ],
+  "duration-type": [
+    {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 21.4,
+      "grade": {
+        "feature_passed": 0,
+        "feature_total": 39,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    },
+    {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 22.3,
+      "grade": {
+        "feature_passed": 39,
+        "feature_total": 39,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    }
+  ],
+  "help-panels": [
+    {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 21.6,
+      "grade": {
+        "feature_passed": 0,
+        "feature_total": 13,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    },
+    {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 20.9,
+      "grade": {
+        "feature_passed": 13,
+        "feature_total": 13,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    }
+  ],
+  "option-relations": [
+    {
+      "agent": "nop",
+      "reward": 0.0,
+      "expected": 0.0,
+      "ok": true,
+      "seconds": 21.7,
+      "grade": {
+        "feature_passed": 0,
+        "feature_total": 19,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    },
+    {
+      "agent": "oracle",
+      "reward": 1.0,
+      "expected": 1.0,
+      "ok": true,
+      "seconds": 21.4,
+      "grade": {
+        "feature_passed": 19,
+        "feature_total": 19,
+        "regressions_broken": 0,
+        "regressions_total": 2434,
+        "broken_sample": []
+      }
+    }
+  ]
+}

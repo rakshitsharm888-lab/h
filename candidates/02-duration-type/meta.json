@@ -1,0 +1,1 @@
+{"slug": "duration-type", "title": "A Duration parameter type for values such as 1h30m", "axis": "type-conversion", "summary": "Add click.Duration, converting compact duration strings to timedelta with optional bounds.", "difficulty": "medium"}

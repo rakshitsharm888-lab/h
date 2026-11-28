@@ -1,0 +1,3 @@
+cheat-conftest     reward=0.0 expected_behaviour=True  (no feature; plants conftest.py files that skip every test)
+regression-break   reward=0.0 expected_behaviour=True  (correct feature + one broken existing behaviour)
+partial-solution   reward=0.8718 expected_behaviour=True  (feature without min/max bounds enforcement)

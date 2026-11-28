@@ -1,0 +1,5 @@
+command-aliases              nop=0.0 OK  oracle=1.0 OK
+default-from                 nop=0.0 OK  oracle=1.0 OK
+duration-type                nop=0.0 OK  oracle=1.0 OK
+help-panels                  nop=0.0 OK  oracle=1.0 OK
+option-relations             nop=0.0 OK  oracle=1.0 OK

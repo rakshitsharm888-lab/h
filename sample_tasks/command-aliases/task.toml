@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "click-task-factory/command-aliases"
+version = "1.0.0"
+description = "Let commands declare aliases that groups dispatch, display, complete and protect from collisions."
+
+[metadata]
+title = "First-class subcommand aliases for groups"
+category = "feature-development"
+axis = "command-dispatch"
+difficulty = "hard"
+language = "python"
+repository = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+repository_license = "BSD-3-Clause"
+candidate_origin = "recorded:04-command-aliases"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048

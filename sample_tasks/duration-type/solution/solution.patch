@@ -1,0 +1,128 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,8 @@
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
++from .types import DURATION as DURATION
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -4,11 +4,13 @@
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import timedelta
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -883,6 +885,88 @@
+ 
+     def __repr__(self) -> str:
+         return "BOOL"
++
++
++_DURATION_RE = re.compile(
++    r"(?:([0-9]+)d)?(?:([0-9]+)h)?(?:([0-9]+)m)?(?:([0-9]+)s)?", re.IGNORECASE
++)
++
++
++def _format_duration(value: timedelta) -> str:
++    minutes, seconds = divmod(int(value.total_seconds()), 60)
++    hours, minutes = divmod(minutes, 60)
++    days, hours = divmod(hours, 24)
++    parts = ((days, "d"), (hours, "h"), (minutes, "m"), (seconds, "s"))
++    return "".join(f"{amount}{unit}" for amount, unit in parts if amount) or "0s"
++
++
++class Duration(ParamType[timedelta]):
++    """Convert compact durations such as ``1h30m`` into
++    :class:`~datetime.timedelta`, with optional inclusive bounds.
++    """
++
++    name = "duration"
++
++    def __init__(
++        self, min: timedelta | None = None, max: timedelta | None = None
++    ) -> None:
++        if min is not None and max is not None and min > max:
++            raise ValueError("min must not be greater than max.")
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> t.Any:
++        info_dict: dict[str, t.Any] = dict(super().to_info_dict())
++        for key, bound in (("min", self.min), ("max", self.max)):
++            info_dict[key] = None if bound is None else int(bound.total_seconds())
++        return info_dict
++
++    def _parse(self, value: str) -> timedelta | None:
++        text = value.strip()
++        try:
++            if re.fullmatch(r"[0-9]+", text):
++                return timedelta(seconds=int(text))
++            match = _DURATION_RE.fullmatch(text)
++            if not text or match is None:
++                return None
++            days, hours, minutes, seconds = (int(g or 0) for g in match.groups())
++            return timedelta(days=days, hours=hours, minutes=minutes, seconds=seconds)
++        except (OverflowError, ValueError):
++            return None
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> timedelta:
++        if isinstance(value, timedelta):
++            result: timedelta | None = value
++        else:
++            result = self._parse(str(value))
++
++        if result is None:
++            self.fail(
++                _("{value!r} is not a valid duration.").format(value=value), param, ctx
++            )
++
++        if self.min is not None and result < self.min:
++            self.fail(
++                _("{value} is shorter than the minimum {bound}.").format(
++                    value=_format_duration(result), bound=_format_duration(self.min)
++                ),
++                param,
++                ctx,
++            )
++        if self.max is not None and result > self.max:
++            self.fail(
++                _("{value} is longer than the maximum {bound}.").format(
++                    value=_format_duration(result), bound=_format_duration(self.max)
++                ),
++                param,
++                ctx,
++            )
++        return result
++
++    def __repr__(self) -> str:
++        return "DURATION"
+ 
+ 
+ class UUIDParameterType(ParamType[uuid.UUID]):
+@@ -1429,6 +1513,9 @@
+ #: A UUID parameter.
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
++#: A :class:`Duration` without bounds.
++DURATION: t.Final[Duration] = Duration()
++
+ 
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]

@@ -1,0 +1,290 @@
+{
+  "repository": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "provider": "replay",
+  "requested": 5,
+  "accepted": 5,
+  "rejected_attempts": 0,
+  "regression_tests": 2434,
+  "seconds": 406.4,
+  "tasks": [
+    {
+      "slug": "option-relations",
+      "axis": "parameter-validation",
+      "origin": "recorded:01-option-relations",
+      "gates": {
+        "patch": "4 edits in 1 file(s)",
+        "novelty": "4 new public names; checked base + origin/main; 0 incidental name reuse",
+        "instruction": "420 words; all new names and asserted messages specified",
+        "diversity": "max text similarity 0.0, max new-API overlap 0.0",
+        "nop": "19/19 feature tests fail on the untouched repo",
+        "oracle": "19 feature + 2434 regression tests pass, 3x stable",
+        "mutation": "killed 31/31 mutants (100%, threshold 80%)"
+      },
+      "mutation": {
+        "total": 31,
+        "killed": 31,
+        "score": 1.0,
+        "survivors": []
+      },
+      "f2p": 19,
+      "p2p": 2434,
+      "task_dir": "/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/option-relations",
+      "harbor": [
+        {
+          "agent": "nop",
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "seconds": 21.2,
+          "grade": {
+            "feature_passed": 0,
+            "feature_total": 19,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        },
+        {
+          "agent": "oracle",
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "seconds": 21.1,
+          "grade": {
+            "feature_passed": 19,
+            "feature_total": 19,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        }
+      ]
+    },
+    {
+      "slug": "duration-type",
+      "axis": "type-conversion",
+      "origin": "recorded:02-duration-type",
+      "gates": {
+        "patch": "5 edits in 2 file(s)",
+        "novelty": "6 new public names; checked base + origin/main; 0 incidental name reuse",
+        "instruction": "382 words; all new names and asserted messages specified",
+        "diversity": "max text similarity 0.004, max new-API overlap 0.0",
+        "nop": "39/39 feature tests fail on the untouched repo",
+        "oracle": "39 feature + 2434 regression tests pass, 3x stable",
+        "mutation": "killed 38/41 mutants (93%, threshold 80%)"
+      },
+      "mutation": {
+        "total": 41,
+        "killed": 38,
+        "score": 0.927,
+        "survivors": [
+          "src/click/types.py line 969: return-none",
+          "src/click/types.py line 931: return-none",
+          "src/click/types.py line 935: return-none"
+        ]
+      },
+      "f2p": 39,
+      "p2p": 2434,
+      "task_dir": "/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/duration-type",
+      "harbor": [
+        {
+          "agent": "nop",
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "seconds": 21.8,
+          "grade": {
+            "feature_passed": 0,
+            "feature_total": 39,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        },
+        {
+          "agent": "oracle",
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "seconds": 21.0,
+          "grade": {
+            "feature_passed": 39,
+            "feature_total": 39,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        }
+      ]
+    },
+    {
+      "slug": "help-panels",
+      "axis": "help-rendering",
+      "origin": "recorded:03-help-panels",
+      "gates": {
+        "patch": "4 edits in 1 file(s)",
+        "novelty": "2 new public names; checked base + origin/main; 0 incidental name reuse",
+        "instruction": "311 words; all new names and asserted messages specified",
+        "diversity": "max text similarity 0.006, max new-API overlap 0.0",
+        "nop": "13/13 feature tests fail on the untouched repo",
+        "oracle": "13 feature + 2434 regression tests pass, 3x stable",
+        "mutation": "killed 19/19 mutants (100%, threshold 80%)"
+      },
+      "mutation": {
+        "total": 19,
+        "killed": 19,
+        "score": 1.0,
+        "survivors": []
+      },
+      "f2p": 13,
+      "p2p": 2434,
+      "task_dir": "/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/help-panels",
+      "harbor": [
+        {
+          "agent": "nop",
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "seconds": 19.8,
+          "grade": {
+            "feature_passed": 0,
+            "feature_total": 13,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        },
+        {
+          "agent": "oracle",
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "seconds": 20.1,
+          "grade": {
+            "feature_passed": 13,
+            "feature_total": 13,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        }
+      ]
+    },
+    {
+      "slug": "command-aliases",
+      "axis": "command-dispatch",
+      "origin": "recorded:04-command-aliases",
+      "gates": {
+        "patch": "7 edits in 1 file(s)",
+        "novelty": "2 new public names; checked base + origin/main; 0 incidental name reuse",
+        "instruction": "436 words; all new names and asserted messages specified",
+        "diversity": "max text similarity 0.001, max new-API overlap 0.0",
+        "nop": "19/19 feature tests fail on the untouched repo",
+        "oracle": "19 feature + 2434 regression tests pass, 3x stable",
+        "mutation": "killed 37/38 mutants (97%, threshold 80%)"
+      },
+      "mutation": {
+        "total": 38,
+        "killed": 37,
+        "score": 0.974,
+        "survivors": [
+          "src/click/core.py line 1848: return-none"
+        ]
+      },
+      "f2p": 19,
+      "p2p": 2434,
+      "task_dir": "/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/command-aliases",
+      "harbor": [
+        {
+          "agent": "nop",
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "seconds": 22.1,
+          "grade": {
+            "feature_passed": 0,
+            "feature_total": 19,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        },
+        {
+          "agent": "oracle",
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "seconds": 21.4,
+          "grade": {
+            "feature_passed": 19,
+            "feature_total": 19,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        }
+      ]
+    },
+    {
+      "slug": "default-from",
+      "axis": "value-resolution",
+      "origin": "recorded:05-default-from",
+      "gates": {
+        "patch": "5 edits in 1 file(s)",
+        "novelty": "2 new public names; checked base + origin/main; 0 incidental name reuse",
+        "instruction": "340 words; all new names and asserted messages specified",
+        "diversity": "max text similarity 0.013, max new-API overlap 0.0",
+        "nop": "24/24 feature tests fail on the untouched repo",
+        "oracle": "24 feature + 2434 regression tests pass, 3x stable",
+        "mutation": "killed 40/44 mutants (91%, threshold 80%)"
+      },
+      "mutation": {
+        "total": 44,
+        "killed": 40,
+        "score": 0.909,
+        "survivors": [
+          "src/click/core.py line 204: delete-call",
+          "src/click/core.py line 205: delete-call",
+          "src/click/core.py line 3700: swap-and-or",
+          "src/click/core.py line 3697: change-constant"
+        ]
+      },
+      "f2p": 24,
+      "p2p": 2434,
+      "task_dir": "/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/default-from",
+      "harbor": [
+        {
+          "agent": "nop",
+          "reward": 0.0,
+          "expected": 0.0,
+          "ok": true,
+          "seconds": 20.5,
+          "grade": {
+            "feature_passed": 0,
+            "feature_total": 24,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        },
+        {
+          "agent": "oracle",
+          "reward": 1.0,
+          "expected": 1.0,
+          "ok": true,
+          "seconds": 20.4,
+          "grade": {
+            "feature_passed": 24,
+            "feature_total": 24,
+            "regressions_broken": 0,
+            "regressions_total": 2434,
+            "broken_sample": []
+          }
+        }
+      ]
+    }
+  ],
+  "rejections": []
+}

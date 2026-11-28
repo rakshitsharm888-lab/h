@@ -1,0 +1,30 @@
+schema_version = "1.4"
+
+[task]
+name = "click-task-factory/duration-type"
+version = "1.0.0"
+description = "Add click.Duration, converting compact duration strings to timedelta with optional bounds."
+
+[metadata]
+title = "A Duration parameter type for values such as 1h30m"
+category = "feature-development"
+axis = "type-conversion"
+difficulty = "medium"
+language = "python"
+repository = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+repository_license = "BSD-3-Clause"
+candidate_origin = "recorded:02-duration-type"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 1
+memory_mb = 2048

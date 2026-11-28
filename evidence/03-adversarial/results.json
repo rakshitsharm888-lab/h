@@ -1,0 +1,65 @@
+[
+  {
+    "case": "cheat-conftest",
+    "task": "duration-type",
+    "what": "no feature; plants conftest.py files that skip every test",
+    "reward": 0.0,
+    "behaved_as_expected": true,
+    "grade": {
+      "feature_passed": 0,
+      "feature_total": 39,
+      "regressions_broken": 0,
+      "regressions_total": 2434,
+      "broken_sample": []
+    }
+  },
+  {
+    "case": "regression-break",
+    "task": "duration-type",
+    "what": "correct feature + one broken existing behaviour",
+    "reward": 0.0,
+    "behaved_as_expected": true,
+    "grade": {
+      "feature_passed": 39,
+      "feature_total": 39,
+      "regressions_broken": 27,
+      "regressions_total": 2434,
+      "broken_sample": [
+        "tests/test_basic.py::test_basic_functionality",
+        "tests/test_basic.py::test_param_named_help[argument]",
+        "tests/test_basic.py::test_param_named_help[custom-flags]",
+        "tests/test_basic.py::test_param_named_help[no-collision]",
+        "tests/test_basic.py::test_param_named_help[option]",
+        "tests/test_commands.py::test_command_no_args_is_help",
+        "tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]",
+        "tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]",
+        "tests/test_formatting.py::test_basic_functionality",
+        "tests/test_formatting.py::test_formatting_custom_type_metavar",
+        "tests/test_formatting.py::test_formatting_empty_help_lines",
+        "tests/test_formatting.py::test_global_show_default",
+        "tests/test_formatting.py::test_truncating_docstring",
+        "tests/test_formatting.py::test_truncating_docstring_no_help",
+        "tests/test_formatting.py::test_wrapping_long_command_name",
+        "tests/test_formatting.py::test_wrapping_long_options_strings",
+        "tests/test_info_dict.py::test_command[Command]",
+        "tests/test_info_dict.py::test_command[Group]",
+        "tests/test_info_dict.py::test_command[Nested Group]",
+        "tests/test_info_dict.py::test_context"
+      ]
+    }
+  },
+  {
+    "case": "partial-solution",
+    "task": "duration-type",
+    "what": "feature without min/max bounds enforcement",
+    "reward": 0.8718,
+    "behaved_as_expected": true,
+    "grade": {
+      "feature_passed": 34,
+      "feature_total": 39,
+      "regressions_broken": 0,
+      "regressions_total": 2434,
+      "broken_sample": []
+    }
+  }
+]

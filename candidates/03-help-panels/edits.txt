@@ -1,0 +1,85 @@
+@@@ FILE src/click/core.py
+@@@ FIND
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+@@@ REPLACE
+        deprecated: bool | str = False,
+        help_panel: str | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        super().__init__(
+            param_decls,
+            type=type,
+            multiple=multiple,
+@@@ END
+@@@ FIND
+        # Phase 5: validate. Raises on illegal kwarg combinations.
+        self._validate(prompt, deprecated)
+@@@ REPLACE
+        if help_panel is not None and (
+            not isinstance(help_panel, str) or not help_panel.strip()
+        ):
+            raise TypeError("'help_panel' must be None or a non-empty string.")
+        self.help_panel = help_panel
+
+        # Phase 5: validate. Raises on illegal kwarg combinations.
+        self._validate(prompt, deprecated)
+@@@ END
+@@@ FIND
+        opts = []
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and not isinstance(param, Argument):
+                opts.append(rv)
+
+        if opts:
+            with formatter.section(_("Options")):
+                formatter.write_dl(opts)
+@@@ REPLACE
+        default_title = _("Options")
+        ungrouped: list[tuple[str, str]] = []
+        panels: dict[str, list[tuple[str, str]]] = {}
+
+        for param in self.get_params(ctx):
+            rv = param.get_help_record(ctx)
+            if rv is not None and not isinstance(param, Argument):
+                panel = getattr(param, "help_panel", None)
+                if panel is None or panel == "Options":
+                    ungrouped.append(rv)
+                else:
+                    panels.setdefault(panel, []).append(rv)
+
+        sections = [(default_title, ungrouped), *panels.items()]
+
+        if panels:
+            # Pad every spelling to a shared width so descriptions line up. The
+            # cap mirrors write_dl's col_max (30).
+            widest = max(term_len(row[0]) for _title, rows in sections for row in rows)
+            target = min(widest, 30)
+            sections = [
+                (
+                    title,
+                    [
+                        (term + " " * max(target - term_len(term), 0), text)
+                        for term, text in rows
+                    ],
+                )
+                for title, rows in sections
+            ]
+
+        for title, rows in sections:
+            if rows:
+                with formatter.section(title):
+                    formatter.write_dl(rows)
+@@@ END
+@@@ FIND
+from . import types
+@@@ REPLACE
+from . import types
+from ._compat import term_len
+@@@ END

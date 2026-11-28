@@ -1,0 +1,1 @@
+{"slug": "default-from", "title": "Options that inherit their default from another parameter", "axis": "value-resolution", "summary": "Add default_from so an unset option takes another parameter's resolved value, independent of command line order.", "difficulty": "hard"}

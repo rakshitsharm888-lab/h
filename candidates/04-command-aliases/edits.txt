@@ -1,0 +1,134 @@
+@@@ FILE src/click/core.py
+@@@ FIND
+        hidden: bool = False,
+        deprecated: bool | str = False,
+    ) -> None:
+        #: the name the command thinks it has.
+@@@ REPLACE
+        hidden: bool = False,
+        deprecated: bool | str = False,
+        aliases: cabc.Sequence[str] = (),
+    ) -> None:
+        if isinstance(aliases, str):
+            raise TypeError("'aliases' must be a sequence of strings, not a string.")
+        #: alternative names a parent group accepts for this command.
+        self.aliases: tuple[str, ...] = tuple(aliases)
+        #: the name the command thinks it has.
+@@@ END
+@@@ FIND
+        #: The registered subcommands by their exported names.
+        self.commands = commands
+@@@ REPLACE
+        #: The registered subcommands by their exported names.
+        self.commands = commands
+
+        seen: dict[str, Command] = {}
+        for key, command in commands.items():
+            self._check_alias_collision(command, key, seen)
+            seen[key] = command
+@@@ END
+@@@ FIND
+        _check_nested_chain(self, name, cmd, register=True)
+        self.commands[name] = cmd
+@@@ REPLACE
+        _check_nested_chain(self, name, cmd, register=True)
+        self._check_alias_collision(cmd, name, self.commands)
+        self.commands[name] = cmd
+
+    def _check_alias_collision(
+        self, cmd: Command, name: str, existing: cabc.Mapping[str, Command]
+    ) -> None:
+        if name in cmd.aliases:
+            raise ValueError(f"Command {name!r} cannot be an alias of itself.")
+        for other_name, other in existing.items():
+            if other_name == name:
+                continue
+            clash = {name, *cmd.aliases} & set(other.aliases)
+            if other_name in cmd.aliases:
+                clash.add(other_name)
+            if clash:
+                raise ValueError(
+                    f"{sorted(clash)[0]!r} would be ambiguous between commands"
+                    f" {other_name!r} and {name!r}."
+                )
+
+    def _resolve_alias(
+        self, ctx: Context, token: str
+    ) -> tuple[str, Command] | None:
+        for name in self.list_commands(ctx):
+            command = self.get_command(ctx, name)
+            if command is not None and token in command.aliases:
+                return name, command
+        return None
+@@@ END
+@@@ FIND
+            commands.append((subcommand, cmd))
+
+        # allow for 3 times the default spacing
+        if len(commands):
+@@@ REPLACE
+            if cmd.aliases:
+                subcommand = f"{subcommand} ({', '.join(cmd.aliases)})"
+
+            commands.append((subcommand, cmd))
+
+        # allow for 3 times the default spacing
+        if len(commands):
+@@@ END
+@@@ FIND
+        cmd_name = make_str(args[0])
+
+        # Get the command
+        cmd = self.get_command(ctx, cmd_name)
+@@@ REPLACE
+        cmd_name = make_str(args[0])
+        raw_name = cmd_name
+
+        # Get the command
+        cmd = self.get_command(ctx, cmd_name)
+@@@ END
+@@@ FIND
+            cmd = self.get_command(ctx, cmd_name)
+
+        # If we don't find the command we want to show an error message
+@@@ REPLACE
+            cmd = self.get_command(ctx, cmd_name)
+
+        # Real names win; aliases are only a fallback.
+        if cmd is None:
+            for token in (raw_name, cmd_name):
+                found = self._resolve_alias(ctx, token)
+                if found is not None:
+                    cmd_name, cmd = found
+                    break
+
+        # If we don't find the command we want to show an error message
+@@@ END
+@@@ FIND
+        results = [
+            CompletionItem(name, help=command.get_short_help_str())
+            for name, command in _complete_visible_commands(ctx, incomplete)
+        ]
+        results.extend(super().shell_complete(ctx, incomplete))
+@@@ REPLACE
+        results = [
+            CompletionItem(name, help=command.get_short_help_str())
+            for name, command in _complete_visible_commands(ctx, incomplete)
+        ]
+
+        if incomplete:
+            for name in self.list_commands(ctx):
+                if name.startswith(incomplete):
+                    continue
+                command = self.get_command(ctx, name)
+                if command is None or command.hidden:
+                    continue
+                for alias in command.aliases:
+                    if alias.startswith(incomplete):
+                        results.append(
+                            CompletionItem(alias, help=command.get_short_help_str())
+                        )
+                        break
+
+        results.extend(super().shell_complete(ctx, incomplete))
+@@@ END

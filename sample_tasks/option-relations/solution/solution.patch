@@ -1,0 +1,99 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1384,6 +1384,9 @@
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        if not ctx.resilient_parsing:
++            self._check_param_relations(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1396,6 +1399,58 @@
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
++
++    def _check_param_relations(self, ctx: Context) -> None:
++        params = self.get_params(ctx)
++        by_name: dict[str, Parameter] = {p.name: p for p in params if p.name}
++        related = [p for p in params if isinstance(p, Option)]
++
++        for option in related:
++            for other in (*option.requires, *option.conflicts_with):
++                if other not in by_name:
++                    raise TypeError(
++                        f"Option {option.name!r} refers to unknown parameter {other!r}."
++                    )
++
++        def supplied(name: str) -> bool:
++            source = ctx.get_parameter_source(name)
++            return source is not None and source is not ParameterSource.DEFAULT
++
++        def label(param: Parameter) -> str:
++            if isinstance(param, Option):
++                return max(param.opts, key=len)
++            return param.human_readable_name
++
++        pairs: set[frozenset[str]] = {
++            frozenset((option.name, other))
++            for option in related
++            for other in option.conflicts_with
++        }
++        names = list(by_name)
++
++        for i, first in enumerate(names):
++            for second in names[i + 1 :]:
++                if (
++                    frozenset((first, second)) in pairs
++                    and supplied(first)
++                    and supplied(second)
++                ):
++                    ctx.fail(
++                        _("'{first}' cannot be used with '{second}'.").format(
++                            first=label(by_name[first]), second=label(by_name[second])
++                        )
++                    )
++
++        for option in related:
++            if not supplied(option.name):
++                continue
++            for other in option.requires:
++                if not supplied(other):
++                    ctx.fail(
++                        _("'{first}' requires '{second}'.").format(
++                            first=label(option), second=label(by_name[other])
++                        )
++                    )
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+@@ -2999,6 +3054,8 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        requires: str | cabc.Sequence[str] = (),
++        conflicts_with: str | cabc.Sequence[str] = (),
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3110,17 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++
++        self.requires: tuple[str, ...] = (
++            (requires,) if isinstance(requires, str) else tuple(requires)
++        )
++        self.conflicts_with: tuple[str, ...] = (
++            (conflicts_with,)
++            if isinstance(conflicts_with, str)
++            else tuple(conflicts_with)
++        )
++        if self.name in self.requires or self.name in self.conflicts_with:
++            raise TypeError(f"Option {self.name!r} cannot reference itself.")
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)

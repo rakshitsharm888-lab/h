@@ -1,0 +1,5 @@
+option-relations ok
+duration-type ok
+help-panels [instruction] tests match on error text the instruction never promises: ['help_panel']
+command-aliases ok
+default-from [instruction] tests match on error text the instruction never promises: ['default_from']

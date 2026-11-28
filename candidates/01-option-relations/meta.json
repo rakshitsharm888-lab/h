@@ -1,0 +1,1 @@
+{"slug": "option-relations", "title": "Declarative requires / conflicts_with rules between parameters", "axis": "parameter-validation", "summary": "Let options declare which sibling parameters they require or cannot be combined with.", "difficulty": "medium"}

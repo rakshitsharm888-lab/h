@@ -1,0 +1,15 @@
+[
+ "tests/test_hidden_feature.py::test_alignment_driven_by_option_inside_a_panel",
+ "tests/test_hidden_feature.py::test_attribute_and_default",
+ "tests/test_hidden_feature.py::test_exact_layout_order_and_alignment",
+ "tests/test_hidden_feature.py::test_group_commands_section_follows_panels",
+ "tests/test_hidden_feature.py::test_hidden_options_do_not_create_or_order_panels",
+ "tests/test_hidden_feature.py::test_invalid_panel[   ]",
+ "tests/test_hidden_feature.py::test_invalid_panel[3]",
+ "tests/test_hidden_feature.py::test_invalid_panel[]",
+ "tests/test_hidden_feature.py::test_invalid_panel[bad3]",
+ "tests/test_hidden_feature.py::test_no_options_heading_without_ungrouped",
+ "tests/test_hidden_feature.py::test_options_title_merges_in_declaration_order",
+ "tests/test_hidden_feature.py::test_titles_case_sensitive",
+ "tests/test_hidden_feature.py::test_very_long_spelling_wraps_and_columns_stay_aligned"
+]

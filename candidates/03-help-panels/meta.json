@@ -1,0 +1,1 @@
+{"slug": "help-panels", "title": "Group options into titled panels in --help output", "axis": "help-rendering", "summary": "Add help_panel to options so large commands can show titled option sections with aligned columns.", "difficulty": "medium"}

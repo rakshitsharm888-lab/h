@@ -1,0 +1,1 @@
+{"slug": "command-aliases", "title": "First-class subcommand aliases for groups", "axis": "command-dispatch", "summary": "Let commands declare aliases that groups dispatch, display, complete and protect from collisions.", "difficulty": "hard"}

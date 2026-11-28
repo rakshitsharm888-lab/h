@@ -1,0 +1,108 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -169,6 +169,45 @@
+         return not item.is_eager, idx
+ 
+     return sorted(declaration_order, key=sort_key)
++
++
++def _order_by_default_from(params: cabc.Sequence[Parameter]) -> list[Parameter]:
++    """Move every ``default_from`` target before the parameter that needs it,
++    otherwise keeping the given order.
++    """
++    by_name: dict[str, list[Parameter]] = {}
++    for param in params:
++        by_name.setdefault(param.name, []).append(param)
++
++    result: list[Parameter] = []
++    done: set[int] = set()
++    active: set[int] = set()
++
++    def visit(param: Parameter) -> None:
++        if id(param) in done:
++            return
++        if id(param) in active:
++            raise TypeError(f"Circular 'default_from' involving {param.name!r}.")
++        active.add(id(param))
++        target = getattr(param, "default_from", None)
++        if target is not None:
++            if target not in by_name:
++                raise TypeError(
++                    f"'default_from' refers to unknown parameter {target!r}."
++                )
++            for dependency in by_name[target]:
++                if not dependency.expose_value:
++                    raise TypeError(
++                        f"'default_from' target {target!r} does not expose a value."
++                    )
++                visit(dependency)
++        active.discard(id(param))
++        done.add(id(param))
++        result.append(param)
++
++    for param in params:
++        visit(param)
++    return result
+ 
+ 
+ class ParameterSource(enum.IntEnum):
+@@ -1371,7 +1410,12 @@
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        params = self.get_params(ctx)
++        ordered = _order_by_default_from(
++            iter_params_for_processing(param_order, params)
++        )
++
++        for param in ordered:
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -2999,6 +3043,7 @@
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        default_from: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3098,13 @@
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++
++        self.default_from = default_from
++        if default_from is not None:
++            if default_from == self.name:
++                raise TypeError("'default_from' cannot refer to the option itself.")
++            if self.prompt is not None:
++                raise TypeError("'default_from' cannot be combined with 'prompt'.")
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3636,6 +3688,22 @@
+ 
+         :meta private:
+         """
++        inherited = UNSET
++        if (
++            self.default_from is not None
++            and self.name not in opts
++            and self.value_from_envvar(ctx) is None
++            and not ctx._default_map_has(self.name)
++            and ctx.lookup_default(self.name, call=False) is None
++        ):
++            other = ctx.params.get(self.default_from, UNSET)
++            if other is not UNSET and other is not None:
++                inherited = other
++
++        if inherited is not UNSET:
++            # Return early so that this option's own default is never evaluated.
++            return inherited, ParameterSource.DEFAULT
++
+         value, source = super().consume_value(ctx, opts)
+ 
+         # The parser emits a sentinel when a flag is allowed to be used without a value.

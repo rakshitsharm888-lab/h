@@ -1,0 +1,21 @@
+[
+ "tests/test_hidden_feature.py::test_argument_target_uses_readable_name",
+ "tests/test_hidden_feature.py::test_attributes_are_tuples",
+ "tests/test_hidden_feature.py::test_conflict_is_symmetric_and_declared_on_later_option",
+ "tests/test_hidden_feature.py::test_conflict_message_and_exit_code",
+ "tests/test_hidden_feature.py::test_conflicts_are_reported_before_requirements",
+ "tests/test_hidden_feature.py::test_defaults_are_not_supplied",
+ "tests/test_hidden_feature.py::test_first_conflicting_pair_in_declaration_order",
+ "tests/test_hidden_feature.py::test_group_rules_apply_before_subcommand",
+ "tests/test_hidden_feature.py::test_negative_flag_counts_as_supplied",
+ "tests/test_hidden_feature.py::test_other_sources_count_as_supplied[auto_envvar]",
+ "tests/test_hidden_feature.py::test_other_sources_count_as_supplied[default_map]",
+ "tests/test_hidden_feature.py::test_other_sources_count_as_supplied[envvar]",
+ "tests/test_hidden_feature.py::test_other_sources_count_as_supplied[prompt]",
+ "tests/test_hidden_feature.py::test_requires_one_direction_and_tuple_order",
+ "tests/test_hidden_feature.py::test_resilient_parsing_skips_checks",
+ "tests/test_hidden_feature.py::test_self_reference_is_type_error[conflicts_with]",
+ "tests/test_hidden_feature.py::test_self_reference_is_type_error[requires]",
+ "tests/test_hidden_feature.py::test_unknown_reference_is_type_error_even_if_unused[conflicts_with]",
+ "tests/test_hidden_feature.py::test_unknown_reference_is_type_error_even_if_unused[requires]"
+]

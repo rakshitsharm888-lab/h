@@ -1,0 +1,66 @@
+analyze   cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (8.5.1), 17 modules, BSD-3-Clause
+build     task environment image
+baseline  running the untouched test suite 3x in Docker (--network none)
+baseline  2434 stable passing tests, 0 failures
+
+candidate [parameter-validation] option-relations (attempt 1, recorded:01-option-relations)
+  pass    patch         4 edits in 1 file(s)
+  pass    novelty       4 new public names; checked base + origin/main; 0 incidental name reuse
+  pass    instruction   420 words; all new names and asserted messages specified
+  pass    diversity     max text similarity 0.0, max new-API overlap 0.0
+  pass    nop           19/19 feature tests fail on the untouched repo
+  pass    oracle        19 feature + 2434 regression tests pass, 3x stable
+  pass    mutation      killed 31/31 mutants (100%, threshold 80%)
+  pass    harbor-nop    reward=0.0 (expected 0.0) 21.2s
+  pass    harbor-oracle reward=1.0 (expected 1.0) 21.1s
+  ACCEPT  /tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/option-relations
+
+candidate [type-conversion] duration-type (attempt 1, recorded:02-duration-type)
+  pass    patch         5 edits in 2 file(s)
+  pass    novelty       6 new public names; checked base + origin/main; 0 incidental name reuse
+  pass    instruction   382 words; all new names and asserted messages specified
+  pass    diversity     max text similarity 0.004, max new-API overlap 0.0
+  pass    nop           39/39 feature tests fail on the untouched repo
+  pass    oracle        39 feature + 2434 regression tests pass, 3x stable
+  pass    mutation      killed 38/41 mutants (93%, threshold 80%)
+  pass    harbor-nop    reward=0.0 (expected 0.0) 21.8s
+  pass    harbor-oracle reward=1.0 (expected 1.0) 21.0s
+  ACCEPT  /tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/duration-type
+
+candidate [help-rendering] help-panels (attempt 1, recorded:03-help-panels)
+  pass    patch         4 edits in 1 file(s)
+  pass    novelty       2 new public names; checked base + origin/main; 0 incidental name reuse
+  pass    instruction   311 words; all new names and asserted messages specified
+  pass    diversity     max text similarity 0.006, max new-API overlap 0.0
+  pass    nop           13/13 feature tests fail on the untouched repo
+  pass    oracle        13 feature + 2434 regression tests pass, 3x stable
+  pass    mutation      killed 19/19 mutants (100%, threshold 80%)
+  pass    harbor-nop    reward=0.0 (expected 0.0) 19.8s
+  pass    harbor-oracle reward=1.0 (expected 1.0) 20.1s
+  ACCEPT  /tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/help-panels
+
+candidate [command-dispatch] command-aliases (attempt 1, recorded:04-command-aliases)
+  pass    patch         7 edits in 1 file(s)
+  pass    novelty       2 new public names; checked base + origin/main; 0 incidental name reuse
+  pass    instruction   436 words; all new names and asserted messages specified
+  pass    diversity     max text similarity 0.001, max new-API overlap 0.0
+  pass    nop           19/19 feature tests fail on the untouched repo
+  pass    oracle        19 feature + 2434 regression tests pass, 3x stable
+  pass    mutation      killed 37/38 mutants (97%, threshold 80%)
+  pass    harbor-nop    reward=0.0 (expected 0.0) 22.1s
+  pass    harbor-oracle reward=1.0 (expected 1.0) 21.4s
+  ACCEPT  /tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/command-aliases
+
+candidate [value-resolution] default-from (attempt 1, recorded:05-default-from)
+  pass    patch         5 edits in 1 file(s)
+  pass    novelty       2 new public names; checked base + origin/main; 0 incidental name reuse
+  pass    instruction   340 words; all new names and asserted messages specified
+  pass    diversity     max text similarity 0.013, max new-API overlap 0.0
+  pass    nop           24/24 feature tests fail on the untouched repo
+  pass    oracle        24 feature + 2434 regression tests pass, 3x stable
+  pass    mutation      killed 40/44 mutants (91%, threshold 80%)
+  pass    harbor-nop    reward=0.0 (expected 0.0) 20.5s
+  pass    harbor-oracle reward=1.0 (expected 1.0) 20.4s
+  ACCEPT  /tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final2/tasks/default-from
+
+done      5/5 accepted, 0 rejected attempts, 406.4s

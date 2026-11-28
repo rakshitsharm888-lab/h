@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:17 0:00:00
+adhoc • nop
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 17s
+Results written to 
+/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final
+2/harbor_runs/option-relations/nop/2026-11-28__15-57-17/result.json
+Inspect results by running `harbor view 
+/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final
+2/harbor_runs/option-relations/nop`
+Share results by running `harbor upload 
+/tmp/claude-0/-home-claude/f0df75e1-7b15-556c-9f13-649f5df6f6ca/scratchpad/final
+2/harbor_runs/option-relations/nop/2026-11-28__15-57-17`
+

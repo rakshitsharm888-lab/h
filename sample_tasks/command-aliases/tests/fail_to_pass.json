@@ -1,0 +1,21 @@
+[
+ "tests/test_hidden_feature.py::test_attribute_and_type_check",
+ "tests/test_hidden_feature.py::test_chain_and_hidden",
+ "tests/test_hidden_feature.py::test_collision_via_decorator_and_constructor",
+ "tests/test_hidden_feature.py::test_collisions_rejected_and_not_added[co-aliases2]",
+ "tests/test_hidden_feature.py::test_collisions_rejected_and_not_added[other-aliases0]",
+ "tests/test_hidden_feature.py::test_collisions_rejected_and_not_added[other-aliases1]",
+ "tests/test_hidden_feature.py::test_collisions_rejected_and_not_added[other-aliases3]",
+ "tests/test_hidden_feature.py::test_completion_offers_only_first_matching_alias",
+ "tests/test_hidden_feature.py::test_completion_rules",
+ "tests/test_hidden_feature.py::test_dispatch_uses_registered_name[ck]",
+ "tests/test_hidden_feature.py::test_dispatch_uses_registered_name[co]",
+ "tests/test_hidden_feature.py::test_help_listing",
+ "tests/test_hidden_feature.py::test_help_width_accounts_for_label",
+ "tests/test_hidden_feature.py::test_real_name_wins_over_alias_in_lazy_group",
+ "tests/test_hidden_feature.py::test_registered_name_differs_from_command_name",
+ "tests/test_hidden_feature.py::test_replacing_an_entry_frees_its_aliases",
+ "tests/test_hidden_feature.py::test_token_normalize_raw_then_normalised",
+ "tests/test_hidden_feature.py::test_unknown_command_still_errors",
+ "tests/test_hidden_feature.py::test_usage_error_and_help_use_registered_name"
+]

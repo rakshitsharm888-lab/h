@@ -1,0 +1,44 @@
+{
+  "repository": "https://github.com/pallets/click.git",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "provider": "replay",
+  "requested": 5,
+  "accepted": 0,
+  "rejected_attempts": 5,
+  "regression_tests": 2434,
+  "seconds": 27.4,
+  "tasks": [],
+  "rejections": [
+    {
+      "axis": "parameter-validation",
+      "slug": "option-relations",
+      "attempt": 1,
+      "reason": "[fail-to-pass] these do not fail without the feature: ['tests/test_hidden_feature.py::test_self_reference_is_type_error[requires]', 'tests/test_hidden_feature.py::test_self_reference_is_type_error[conflicts_with]']"
+    },
+    {
+      "axis": "type-conversion",
+      "slug": "duration-type",
+      "attempt": 1,
+      "reason": "[novelty] feature appears to exist upstream:\nconvert already defined at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:2591:            def convert(value: t.Any) -> t.Any\nto_info_dict already defined at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1:src/click/core.py:532:    def to_info_dict(self) -> dict[str, t.Any]:\nconvert already defined at 08b803cf32ceb2ae6a772c62d5da42757a897d44: 08b803cf32ceb2ae6a772c62d5da42757a897d44:src/click/core.py:2741:            def convert(value: t.Any) -> t.Any\nto_info_dict already defined at 08b803cf32ceb2ae6a772c62d5da42757a897d44: 08b803cf32ceb2ae6a772c62d5da42757a897d44:src/click/core.py:555:    def to_info_dict(self) -> dict[str, t.Any]:"
+    },
+    {
+      "axis": "help-rendering",
+      "slug": "help-panels",
+      "attempt": 1,
+      "reason": "[fail-to-pass] these do not fail without the feature: ['tests/test_hidden_feature.py::test_invalid_panel[]', 'tests/test_hidden_feature.py::test_invalid_panel[   ]', 'tests/test_hidden_feature.py::test_invalid_panel[3]', 'tests/test_hidden_feature.py::test_invalid_panel[bad3]']"
+    },
+    {
+      "axis": "command-dispatch",
+      "slug": "command-aliases",
+      "attempt": 1,
+      "reason": "[patch] FIND block matches 0 times in src/click/core.py: '        #: The registered subcommands by their exported names.\\n        self.comm'"
+    },
+    {
+      "axis": "value-resolution",
+      "slug": "default-from",
+      "attempt": 1,
+      "reason": "[fail-to-pass] these do not fail without the feature: ['tests/test_hidden_feature.py::test_construction_errors[kw0]', 'tests/test_hidden_feature.py::test_construction_errors[kw1]']"
+    }
+  ]
+}
