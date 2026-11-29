@@ -1,12 +1,22 @@
 # Validation report
 
-## Environment (read this first)
-Harbor 0.25.0, Docker 29.9.3, 2 CPUs. **Docker Hub was blocked** where this was built. A stand-in
-image was built from the Ubuntu 24.04 archive (Python 3.12.3, git, less, offline wheel set, local mirror
-of click) and tagged locally as `python:3.12-slim`. The task Dockerfiles are written for the official
-image. **They have not been run on the official Debian image.** Re-check with
-`python -m factory validate sample_tasks` or the included GitHub Actions workflow. If a regression test
-behaves differently there, regenerate with `python -m factory run`, which rebuilds the regression list.
+## Official image (GitHub Actions)
+[Run 46137255336](https://github.com/rakshitsharm888-lab/h/actions/runs/46137255336) on 2026-11-28 passed
+on a GitHub-hosted runner with the official `python:3.12-slim` image
+(log: `evidence/04-official-image/`):
+
+- 10 factory unit tests passed.
+- Shipped `sample_tasks/`: all five scored nop 0.0 and oracle 1.0.
+- Regeneration from a fresh clone: 2434 stable regression tests, 5/5 accepted including Harbor nop/oracle,
+  with the same mutation counts as below, 481 s.
+
+The regenerated task folders were not compared byte for byte with the shipped ones.
+
+## Development environment
+Harbor 0.25.0, Docker 29.9.3, 2 CPUs. Docker Hub was blocked where this was built, so the development
+runs below used a stand-in built from the Ubuntu 24.04 archive (Python 3.12.3, git, less, offline wheel
+set, local mirror of click) and tagged locally as `python:3.12-slim`. The adversarial checks have only
+been run on that stand-in.
 
 ## Final run (`evidence/02-final-run/`)
 5 of 5 accepted, 406 s. Baseline: 2434 stable passing tests, 3 runs, 0 failures.

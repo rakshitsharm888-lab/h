@@ -56,6 +56,9 @@ docs/           technical explanation, validation report, demo video, solution d
 tests/          unit tests of the factory (python -m pytest -q tests)
 ```
 
+The `validate` GitHub Actions workflow runs the unit tests, the Harbor matrix and a full regeneration on the
+official `python:3.12-slim` image.
+
 See [docs/TECHNICAL.md](docs/TECHNICAL.md) and [docs/VALIDATION.md](docs/VALIDATION.md).
 
 `sample_tasks/` and `candidates/` contain patches against click (BSD-3-Clause, see `THIRD_PARTY.md`).

@@ -10,7 +10,7 @@ Click Task Factory (Track 1) is an automated pipeline that turns a clone of pall
 
 Python 3.12 (pipeline uses the standard library only); Harbor 0.25.0; Docker; Git; pytest 8.4.2; Python ast module for API analysis and a custom mutation engine; target repository pallets/click 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1); optional Anthropic or OpenAI-compatible API for live generation; Anthropic Claude used to write the code and the recorded candidates; GitHub Actions for validation.
 
-**GitHub Public Repository Link:** your public repository after upload
+**GitHub Public Repository Link:** https://github.com/rakshitsharm888-lab/h
 
 **Demo Video Link:** upload docs/demo.mp4 (YouTube unlisted, or Drive with "anyone with the link")
 
